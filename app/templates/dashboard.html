@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1 class="mb-4">Dashboard</h1>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">This Month's Spending</h5>
+                    <p class="card-text fs-2 fw-bold">${{ '%.2f'|format(monthly_spending) }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Total Lifetime Spending</h5>
+                    <p class="card-text fs-2 fw-bold">${{ '%.2f'|format(total_spending) }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title text-info">Total Number of Expenses</h5>
+                    <p class="card-text fs-2 fw-bold">{{ expense_count }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <h5 class="card-title">Monthly Budget Progress</h5>
+                        <span>${{ '%.2f'|format(monthly_spending) }} / ${{ '%.2f'|format(budget_amount) }}</span>
+                    </div>
+                    {% set progress_color = 'success' if budget_progress < 80 else ('warning' if budget_progress <= 100 else 'danger') %}
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-{{ progress_color }}" role="progressbar" style="width: {{ budget_progress }}%;" aria-valuenow="{{ budget_progress }}" aria-valuemin="0" aria-valuemax="100">{{ '%.0f'|format(budget_progress) }}%</div>
+                    </div>
+                    {% if budget_progress >= 80 and budget_progress <= 100 %}
+                    <div class="alert alert-warning mt-2">
+                        <i class="bi bi-exclamation-triangle-fill"></i> You have used {{ '%.0f'|format(budget_progress) }}% of your monthly budget.
+                    </div>
+                    {% elif budget_progress > 100 %}
+                    <div class="alert alert-danger mt-2">
+                        <i class="bi bi-exclamation-circle-fill"></i> You have exceeded your monthly budget!
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5>Spending by Category (All Time)</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for cat in category_spending %}
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="d-inline-block me-2" style="width: 15px; height: 15px; background-color: {{ cat.color }}; border-radius: 50%;"></span>
+                                {{ cat.name }}
+                            </div>
+                            <span class="badge bg-primary rounded-pill">${{ '%.2f'|format(cat.total) }}</span>
+                        </div>
+                    {% else %}
+                        <div class="list-group-item">No expenses recorded yet.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

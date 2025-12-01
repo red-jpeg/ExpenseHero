@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">Reports</h1>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5>Spending by Category</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="categoryPieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 mb-4">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5>Monthly Spending Trend (Last 6 Months)</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="monthlyBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
