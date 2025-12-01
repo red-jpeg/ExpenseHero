@@ -1,5 +1,7 @@
 `ExpenseHero`
 
+( Made by Ahmet || EdX: Ahmet_Cagan || GitHub: red-jpeg )
+
 ExpenseHero is a simple and elegant personal expense tracker built with Flask and SQLite.
 It helps you keep track of your daily spending, add new expenses, and review them in one place.
 
